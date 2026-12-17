@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PBI Memory Lab — Quiz 2 Prep (Sessions 3–5)</title>
+<style>
+  * { box-sizing: border-box; font-family: 'Segoe UI', system-ui, sans-serif; }
+  body { margin: 0; background: #171207; color: #fef3c7; min-height: 100vh;
+         background-image: radial-gradient(ellipse at top, rgba(234,179,8,.14), transparent 60%); }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 24px 16px 48px; }
+  header { text-align: center; margin-bottom: 20px; }
+  .kicker { color: #eab308; font-size: 11px; font-weight: 700; letter-spacing: .3em; text-transform: uppercase; }
+  h1 { margin: 6px 0; font-size: 30px; background: linear-gradient(90deg,#fbbf24,#f87171,#818cf8);
+       -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .sub { color: #a8a29e; font-size: 13px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-bottom: 20px; }
+  .tab { background: #292524; border: 1px solid #44403c; color: #d6d3d1; border-radius: 12px;
+         padding: 8px 12px; cursor: pointer; font-size: 12px; font-weight: 600; text-align: left; }
+  .tab small { display: block; color: #78716c; font-weight: 400; font-size: 10px; }
+  .tab.active { background: #b45309; border-color: #fbbf24; color: #fff; }
+  .tab.active small { color: #fde68a; }
+  .panel { background: rgba(41,37,36,.8); border: 1px solid #292524; border-radius: 20px; padding: 22px; }
+  .hint { color: #a8a29e; font-size: 13px; margin: 0 0 16px; }
+  .btn { background: #44403c; color: #fff; border: 1px solid #57534e; border-radius: 999px;
+         padding: 8px 16px; font-size: 13px; font-weight: 600; cursor: pointer; }
+  .btn:hover { background: #57534e; }
+  .btn.primary { background: #b45309; border-color: #d97706; }
+  .btn.primary:hover { background: #d97706; }
+  .btn.green { background: #059669; border-color: #10b981; }
+  .btn:disabled { opacity: .4; cursor: default; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0; }
+  .chip { background: #292524; border: 1px solid #57534e; color: #f5f5f4; border-radius: 999px;
+          padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  .chip:hover { border-color: #fbbf24; }
+  .chip.sel { background: #b45309; border-color: #fde68a; transform: scale(1.05); }
+  .chip.err { background: #dc2626; border-color: #fca5a5; animation: shake .3s; }
+  @keyframes shake { 25%{transform:translateX(-4px)} 75%{transform:translateX(4px)} }
+  .slot { display: flex; align-items: center; gap: 10px; padding: 12px 14px; margin-bottom: 8px;
+          border-radius: 12px; border: 1px dashed #57534e; background: rgba(41,37,36,.6); font-size: 14px; }
+  .slot.filled { background: rgba(180,83,9,.45); border: 1px solid #fbbf24; color: #fff; font-weight: 600; }
+  .num { width: 26px; height: 26px; flex: none; border-radius: 50%; background: rgba(255,255,255,.15);
+         display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+  .bins { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px,1fr)); gap: 10px; }
+  .bin { border: 2px dashed; border-radius: 14px; padding: 10px; min-height: 110px; }
+  .bin h4 { margin: 0 0 8px; font-size: 13px; color: #fff; }
+  .bin .item { display: flex; justify-content: space-between; gap: 6px; background: rgba(23,18,7,.85);
+               border: 1px solid #44403c; border-radius: 8px; padding: 6px 8px; font-size: 11px; margin-bottom: 6px; }
+  .grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px,1fr)); gap: 10px; }
+  .card { background: #292524; border: 1px solid #44403c; border-radius: 12px; padding: 14px;
+          font-size: 13px; cursor: pointer; text-align: left; color: #e7e5e4; min-height: 62px; }
+  .card.term { border-color: #78350f; color: #fde68a; font-weight: 600; }
+  .card.sel { background: #b45309; border-color: #fde68a; }
+  .card.err { background: #b91c1c; border-color: #fca5a5; animation: shake .3s; }
+  .card.done { background: rgba(5,150,105,.3); border-color: #10b981; color: #6ee7b7; cursor: default; }
+  .flashcard { height: 240px; border-radius: 20px; border: 1px solid #44403c; background: #292524;
+               display: flex; flex-direction: column; align-items: center; justify-content: center;
+               text-align: center; padding: 24px; cursor: pointer; }
+  .flashcard.back { background: rgba(234,179,8,.12); border-color: #fbbf24; }
+  .tag { font-size: 10px; letter-spacing: .2em; text-transform: uppercase; color: #78716c; margin-bottom: 8px; }
+  .big { font-size: 21px; font-weight: 800; color: #fff; }
+  .body-sm { font-size: 13px; color: #e7e5e4; line-height: 1.6; }
+  .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 14px; }
+  .ok { color: #34d399; font-weight: 700; }
+  .bad { color: #f87171; font-weight: 700; }
+  .msg { text-align: center; font-weight: 700; margin: 10px 0; }
+  .layer { width: 100%; text-align: left; border-radius: 12px; border: 1px solid #44403c; margin-bottom: 6px;
+           background: #292524; color: #d6d3d1; padding: 12px 14px; font-weight: 600; font-size: 14px; cursor: pointer; }
+  .layer.active { background: rgba(180,83,9,.6); border-color: #fbbf24; color: #fff; }
+  .detail { margin: -2px 0 10px 10px; padding: 10px 14px; border-left: 4px solid #fbbf24; background: rgba(41,37,36,.7);
+            border-radius: 8px; font-size: 13px; color: #d6d3d1; }
+  .check { display: flex; gap: 12px; align-items: flex-start; width: 100%; text-align: left; background: #292524;
+           border: 1px solid #44403c; border-radius: 14px; padding: 14px; margin-bottom: 10px; cursor: pointer; font-size: 14px; }
+  .check.done { border-color: #10b981; background: rgba(5,150,105,.15); }
+  .box { width: 24px; height: 24px; flex: none; border-radius: 8px; border: 2px solid #57534e; display: flex;
+         align-items: center; justify-content: center; font-weight: 800; color: #fff; }
+  .check.done .box { background: #059669; border-color: #10b981; }
+  footer { text-align: center; color: #57534e; font-size: 11px; margin-top: 18px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">NEOMA · Business Intelligence · TEMA Y4</div>
+    <h1>PBI Memory Lab — Quiz 2 Prep</h1>
+    <div class="sub">Sessions 3 · 4 · 5 — Power BI glossary, data cleaning &amp; modeling, data viz 🛠️ (works offline)</div>
+  </header>
+  <div class="tabs" id="tabs"></div>
+  <main class="panel" id="app"></main>
+  <footer>Made for Prof. Carraro's BI sessions · Quiz 2 covers Sessions 3, 4 &amp; 5 ✨</footer>
+</div>
+
+<script>
+"use strict";
+/* ---------------- data ---------------- */
+const COLOR_ITEMS = [
+  ["Power BI Desktop", "🔴 Infrastructure"], ["Power BI Service", "🔴 Infrastructure"],
+  ["Workspace", "🔴 Infrastructure"], ["Data Gateway", "🔴 Infrastructure"],
+  ["DAX", "🟢 Logic"], ["Power Query", "🟢 Logic"], ["Relationship", "🟢 Logic"],
+  ["Star Schema", "🟢 Logic"], ["Measure / Calculated Column", "🟢 Logic"],
+  ["Report", "🔵 Output"], ["Dashboard", "🔵 Output"], ["App", "🔵 Output"], ["Tooltip Page", "🔵 Output"]
+];
+const GLOSSARY_PAIRS = [
+  ["Dataset / Semantic Model", "Structured tables, relationships & calculations — the underlying model"],
+  ["Report", "Collection of visuals across pages for interactive exploration"],
+  ["Dashboard", "Single-page canvas of pinned visuals from one or more reports"],
+  ["App", "Packaged collection of dashboards & reports distributed to users"],
+  ["Slicer", "Visual filter control for interactive filtering"],
+  ["Drilldown / Drillthrough", "Explore hierarchies or navigate to detailed filter pages"],
+  ["Bookmarks & Buttons", "Save report states and create interactive navigation"],
+  ["Publish", "Move a report from Desktop to the Power BI Service"]
+];
+const ENV = [
+  ["🖥️ Power BI Desktop", "Windows app: connect to sources, transform data, build the model, create reports."],
+  ["☁️ Power BI Service", "Cloud platform (app.powerbi.com): publish, share and manage reports & dashboards."],
+  ["👥 Workspace", "Shared online environment to collaborate on reports, dashboards, datasets and apps. Roles: Viewer · Contributor · Member · Admin."],
+  ["📊 Report View", "Main interface for designing report pages and visuals."],
+  ["🗃️ Data View", "Underlying data tables loaded into the model, for inspection."],
+  ["🔗 Model View", "Visual representation of relationships between tables in the schema."],
+  ["📐 DAX Query View", "Write and test DAX queries."],
+  ["🧰 The 3 Panes", "Data / Visualizations / Format side-panels: fields, chart types, aesthetics."],
+  ["🚪 Data Gateway", "Secure bridge between the cloud Service and on-premises data sources."]
+];
+const CHECKLIST = [
+  ["Unique Headers", "Every column has a distinct name in the first row — no blanks, no duplicates. Otherwise you get “Column1”, “Column2”…"],
+  ["No Grand Totals", "Remove Total/Subtotal rows from the source file. Power BI calculates them — keeping them double-counts your data."],
+  ["Granularity", "One row = one observation (one transaction, one customer, one day) — not a monthly summary or aggregate."]
+];
+const PQ_PAIRS = [
+  ["Promote Headers", "Home → Use First Row as Headers"],
+  ["Change Data Types", "Home → Data Type dropdown (dates = Date, prices = Decimal Number)"],
+  ["Remove Rows", "Home → Remove Rows → Top / Bottom / Duplicates"],
+  ["Unpivot Columns", "Transform → Unpivot Columns (wide months → one long Date column)"],
+  ["Split Column", "Home → Split Column → By Delimiter (e.g. “FirstName LastName”)"],
+  ["Fix a wrong step", "Click the ✕ next to the step in Applied Steps — don’t smash Undo"]
+];
+const QUALITY = [
+  ["✅ Column Quality", "Shows % of Valid / Error / Empty values per column — your first check for missing or broken data."],
+  ["📊 Column Distribution", "Histogram on top of each column — spot outliers, unexpected values, imbalanced categories."],
+  ["🔬 Column Profile", "Select a column for Min, Max, Average, Std Dev and value distribution — understand numeric fields at a glance."]
+];
+const STAR_ITEMS = [
+  ["Orders (10,194 rows, holds Sales / Profit / Quantity)", "⭐ Fact"],
+  ["Returns log (296 rows)", "💠 Dimension"],
+  ["People (staff directory)", "💠 Dimension"],
+  ["Products catalogue", "💠 Dimension"],
+  ["Customers", "💠 Dimension"],
+  ["Dates calendar", "💠 Dimension"],
+  ["A transaction log with amounts", "⭐ Fact"]
+];
+const DAX_ITEMS = [
+  ["Returned? = Yes/No flag on each order row", "Column"],
+  ["Return Rate = DIVIDE(returned orders, total orders)", "Measure"],
+  ["Full Name = FirstName & “ ” & LastName", "Column"],
+  ["Total Sales = SUM(Sales[Amount])", "Measure"],
+  ["Discount Amount computed on each row", "Column"],
+  ["Profit Margin % for the whole report", "Measure"]
+];
+const PATT = [
+  ["Color", "Most powerful — detected in <250 ms. One orange cell = instant answer. Grey everything out, accent only what matters."],
+  ["Position", "2nd most powerful — most accurate channel for comparison. Bars on a common axis beat pies."],
+  ["Size", "3rd — eye-catching but imprecise: we compare diameter, not area. Use for overview, not exact comparison."]
+];
+const INTEGRITY = [
+  ["1️⃣ Tell the truth about the data", "Visual elements must be directly proportional to the numbers they represent. Never truncate axes or cherry-pick ranges to exaggerate."],
+  ["2️⃣ Label clearly, annotate events", "Clear, thorough labeling defeats distortion and ambiguity. Label important events — but don’t label everything."],
+  ["3️⃣ Data variation, not design variation", "Don’t let varying fonts, colors and styles corrupt the display — keep design consistent so only the data varies."],
+  ["4️⃣ #variables shown ≤ #dimensions in the data", "Don’t add dimensions the data doesn’t have (e.g. a 3D tower adds a fake dimension) — it misrepresents the data."]
+];
+const CHART_ITEMS = [
+  ["Which region sold the most last quarter?", "Compare"],
+  ["Top 5 export industries, ranked", "Compare"],
+  ["Monthly revenue over the last 2 years", "Trend"],
+  ["Rank changes of shipping modes each quarter", "Trend"],
+  ["Share of each product in total sales", "Proportion"],
+  ["Is price related to sales volume?", "Relationship"],
+  ["How are customer ages spread out?", "Distribution"],
+  ["Which products deviate from the average margin?", "Deviation"],
+  ["Sales density across the country", "Geographic"]
+];
+const CARDS = [
+  ["Desktop vs Service", "Desktop = Windows app where you build. Service = cloud (app.powerbi.com) where you publish & share."],
+  ["Report vs Dashboard vs App", "Report = multi-page visuals. Dashboard = one-page canvas of pinned visuals. App = packaged bundle for users."],
+  ["Model view", "Shows table relationships. Drag a column from one table onto a matching column in another (e.g. ProductID)."],
+  ["DAX: Column vs Measure", "Calculated Column = row-by-row (evaluated at load). Measure = dynamic aggregate (evaluated at query time)."],
+  ["Power Query golden rule", "Every transformation is a step in Applied Steps. To fix a mistake, click the ✕ on that step — not Undo."],
+  ["Star schema", "One central FACT table (events, measures) surrounded by DIMENSION tables (who/what/where)."],
+  ["Pre-attentive attributes", "Color (most powerful) → Position (best for comparison) → Size (imprecise). Detected in <250 ms."],
+  ["Graphical integrity #1", "Representation must be proportional to the numbers — no truncated axes, no cherry-picked data."],
+  ["Picking a chart", "Compare → bar · Trend → line · Proportion → stacked bar/treemap · Correlation → scatter · Distribution → histogram."],
+  ["Correlation ≠ causation", "Correlation is necessary but not sufficient for causality. Always ask what else could explain it."],
+  ["KPI vs vanity metric", "A good KPI is tied to a decision. If nothing would change based on the number, it’s a vanity metric."],
+  ["Workspace roles", "Viewer → Contributor → Member → Admin: increasing rights over content in a shared workspace."]
+];
+const KPI_ITEMS = [
+  ["Profit margin by product category", "Good KPI"],
+  ["Website / dashboard views", "Vanity metric"],
+  ["On-time delivery rate by shipping mode", "Good KPI"],
+  ["Customer satisfaction score", "Good KPI"],
+  ["Number of orders", "Vanity metric"],
+  ["Sales per customer segment vs target", "Good KPI"]
+];
+const TABS = [
+  ["color", "🎨 Color Code", "RED infra / GREEN logic / BLUE output"],
+  ["glossary", "🧩 Glossary Match", "term ↔ definition"],
+  ["star", "⭐ Star Schema", "fact vs dimensions"],
+  ["dax", "📐 Column vs Measure", "row-by-row vs aggregate"],
+  ["charts", "📊 Chart Picker", "question → chart category"],
+  ["kpi", "🏆 KPI or Vanity?", "sort the metrics"],
+  ["patt", "👁️ Pre-attentive Rank", "order Color/Position/Size"],
+  ["checklist", "🧹 Pre-upload Checklist", "tidy-data rules"],
+  ["pq", "⚙️ Power Query Toolbox", "task ↔ where to find it"],
+  ["env", "🖥️ PBI Environment", "Desktop / Service / views"],
+  ["quality", "🔍 Quality Tools", "3 checkers explained"],
+  ["integrity", "✅ Integrity Rules", "Tufte’s 4 principles"],
+  ["cards", "🃏 Flashcards", "flip the key terms"]
+];
+
+/* ---------------- helpers ---------------- */
+const $ = s => document.querySelector(s);
+const app = $("#app");
+let cur = "color";
+let S = {};
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;"); }
+function show(id) { cur = id; S = {}; renderTabs(); render(); }
+function renderTabs() {
+  $("#tabs").innerHTML = TABS.map(([id, label, desc]) =>
+    `<button class="tab ${id === cur ? "active" : ""}" data-tab="${id}">${label}<small>${desc}</small></button>`).join("");
+  document.querySelectorAll(".tab").forEach(b => b.onclick = () => show(b.dataset.tab));
+}
+
+/* ---------------- generic sorter ---------------- */
+function sorter(key, items, bins, hint, colors) {
+  const st = S[key] || (S[key] = { pool: shuffle(items.map((d, i) => ({ t: d[0], bin: d[1], id: i }))), placed: {}, sel: null, checked: false });
+  const remaining = st.pool.filter(p => st.placed[p.id] === undefined);
+  let h = `<p class="hint">${hint}</p>`;
+  if (remaining.length) h += `<div class="chips">` + remaining.map(p => `<button class="chip ${st.sel === p.id ? "sel" : ""}" data-id="${p.id}">${esc(p.t)}</button>`).join("") + `</div>`;
+  h += `<div class="bins">` + bins.map((b, i) => {
+    const c = (colors || ["#fbbf24", "#34d399", "#818cf8", "#f87171", "#38bdf8", "#c084fc", "#fb923c"])[i % 7];
+    const inBin = st.pool.filter(p => st.placed[p.id] === b);
+    return `<div class="bin" style="border-color:${c}55;background:${c}14">
+      <h4>${esc(b)}</h4>
+      ${inBin.map(p => { const ok = st.checked && p.bin === b, bad = st.checked && p.bin !== b;
+        return `<div class="item"><span>${esc(p.t)}</span><span class="${ok ? "ok" : bad ? "bad" : ""}">${ok ? "✓" : bad ? "✗ " + esc(p.bin) : ""}</span></div>`; }).join("") || '<span style="color:#78716c;font-size:11px;font-style:italic">drop cards here…</span>'}
+      ${st.sel !== null ? `<button class="btn" style="width:100%;margin-top:6px" data-bin="${esc(b)}">Place here</button>` : ""}
+    </div>`;
+  }).join("") + `</div>`;
+  const all = remaining.length === 0;
+  h += `<div class="row"><button class="btn green" id="check" ${all ? "" : "disabled"}>Check ✓</button><button class="btn" id="reset">↺ Reset</button></div>`;
+  if (st.checked && all) {
+    const okAll = st.pool.every(p => st.placed[p.id] === p.bin);
+    h += `<p class="msg ${okAll ? "ok" : "bad"}">${okAll ? "🎉 Perfect sorting!" : "Some cards are misplaced — they show the correct bin."}</p>`;
+  }
+  app.innerHTML = h;
+  app.querySelectorAll(".chip").forEach(b => b.onclick = () => { st.sel = st.sel === +b.dataset.id ? null : +b.dataset.id; render(); });
+  app.querySelectorAll("[data-bin]").forEach(b => b.onclick = () => { st.placed[st.sel] = b.dataset.bin; st.sel = null; st.checked = false; render(); });
+  $("#check").onclick = () => { st.checked = true; render(); };
+  $("#reset").onclick = () => { S[key] = { pool: shuffle(items.map((d, i) => ({ t: d[0], bin: d[1], id: i }))), placed: {}, sel: null, checked: false }; render(); };
+}
+
+/* ---------------- generic match ---------------- */
+function matcher(key, pairs, hint) {
+  const st = S[key] || (S[key] = { cards: shuffle(pairs.flatMap((p, i) => [{ id: "t" + i, pair: i, kind: "term", text: p[0] }, { id: "d" + i, pair: i, kind: "def", text: p[1] }])), sel: null, matched: new Set(), moves: 0, err: [] });
+  const won = st.matched.size === pairs.length;
+  let h = `<div class="row" style="justify-content:space-between"><p class="hint" style="margin:0">${hint}</p>
+    <span class="btn" style="cursor:default">Moves: <b>${st.moves}</b></span></div>`;
+  if (won) h += `<p class="msg ok">🎉 All matched in ${st.moves} moves!</p>`;
+  h += `<div class="grid2">` + st.cards.map(c => {
+    const m = st.matched.has(c.pair);
+    return `<button class="card ${m ? "done" : st.err.includes(c.id) ? "err" : st.sel === c.id ? "sel" : c.kind}" data-id="${c.id}" ${m ? "disabled" : ""}>${esc(c.text)}</button>`;
+  }).join("") + `</div><div class="row"><button class="btn" id="reset">↺ Reshuffle</button></div>`;
+  app.innerHTML = h;
+  app.querySelectorAll(".card").forEach(b => b.onclick = () => {
+    const card = st.cards.find(c => c.id === b.dataset.id);
+    if (st.matched.has(card.pair) || st.sel === card.id || st.err.length) return;
+    if (st.sel === null) { st.sel = card.id; render(); return; }
+    st.moves++;
+    const prev = st.cards.find(c => c.id === st.sel);
+    if (prev.pair === card.pair && prev.kind !== card.kind) { st.matched.add(card.pair); st.sel = null; }
+    else { st.err = [st.sel, card.id]; st.sel = null; render(); setTimeout(() => { st.err = []; render(); }, 600); return; }
+    render();
+  });
+  $("#reset").onclick = () => { S[key] = null; render(); };
+}
+
+/* ---------------- generic order game ---------------- */
+function orderGame(key, steps, hint) {
+  const st = S[key] || (S[key] = { placed: [], chips: shuffle(steps.map((s, i) => ({ id: i, text: s[0], desc: s[1] }))), err: null });
+  let h = `<p class="hint">${hint}</p>`;
+  h += steps.map((_, i) => `<div class="slot ${st.placed[i] !== undefined ? "filled" : ""}"><span class="num">${i + 1}</span>${st.placed[i] !== undefined ? esc(st.placed[i].text) : "…"}</div>`).join("");
+  if (st.placed.length === steps.length) {
+    h += `<p class="msg ok">🎉 Correct order!</p>`;
+    h += st.placed.map(p => `<div class="detail"><b>${esc(p.text)}</b> — ${esc(p.desc)}</div>`).join("");
+  }
+  h += `<div class="chips">` + st.chips.filter(c => !st.placed.includes(c)).map(c =>
+    `<button class="chip ${st.err === c ? "err" : ""}" data-c="${c.id}">${esc(c.text)}</button>`).join("") + `</div>`;
+  h += `<button class="btn" id="reset">↺ Shuffle & retry</button>`;
+  app.innerHTML = h;
+  app.querySelectorAll(".chip").forEach(b => b.onclick = () => {
+    const id = +b.dataset.c;
+    if (st.placed.includes(st.chips.find(c => c.id === id))) return;
+    if (id === st.placed.length) st.placed.push(st.chips.find(c => c.id === id));
+    else { st.err = id; render(); setTimeout(() => { st.err = null; render(); }, 500); return; }
+    render();
+  });
+  $("#reset").onclick = () => { S[key] = { placed: [], chips: shuffle(steps.map((s, i) => ({ id: i, text: s[0], desc: s[1] }))), err: null }; render(); };
+}
+
+/* ---------------- generic explorer ---------------- */
+function explorer(key, items, hint) {
+  const st = S[key] || (S[key] = { open: 0 });
+  app.innerHTML = `<p class="hint">${hint}</p>` + items.map((it, i) => `
+    <div style="margin-bottom:8px">
+      <button class="layer ${st.open === i ? "active" : ""}" data-i="${i}">${esc(it[0])} <span style="float:right;font-size:10px">${st.open === i ? "▲" : "▼"}</span></button>
+      ${st.open === i ? `<div class="detail">${esc(it[1])}</div>` : ""}
+    </div>`).join("");
+  app.querySelectorAll("[data-i]").forEach(b => b.onclick = () => { st.open = st.open === +b.dataset.i ? -1 : +b.dataset.i; render(); });
+}
+
+/* ---------------- checklist ---------------- */
+function checklist() {
+  const st = S.checklist || (S.checklist = { done: new Set() });
+  const all = st.done.size === CHECKLIST.length;
+  let h = `<p class="hint">Click each rule to tick it off — then read why it matters. Is your dataset ready for Power BI?</p>`;
+  h += CHECKLIST.map((c, i) => {
+    const d = st.done.has(i);
+    return `<button class="check ${d ? "done" : ""}" data-i="${i}">
+      <span class="box">${d ? "✓" : ""}</span>
+      <span><b>${esc(c[0])}</b><br><span class="body-sm" style="color:#a8a29e">${esc(c[1])}</span></span>
+    </button>`;
+  }).join("");
+  if (all) h += `<p class="msg ok">🎉 Tidy data — ready to load into Power BI!</p>`;
+  h += `<div class="row"><button class="btn" id="reset">↺ Reset</button></div>`;
+  app.innerHTML = h;
+  app.querySelectorAll(".check").forEach(b => b.onclick = () => { const i = +b.dataset.i; st.done.has(i) ? st.done.delete(i) : st.done.add(i); render(); });
+  $("#reset").onclick = () => { S.checklist = { done: new Set() }; render(); };
+}
+
+/* ---------------- flashcards ---------------- */
+function flashcards() {
+  const st = S.cards2 || (S.cards2 = { i: 0, flipped: false });
+  const [front, back] = CARDS[st.i];
+  app.innerHTML = `<p class="hint">Click the card to flip. ${st.i + 1} / ${CARDS.length}</p>
+    <div class="flashcard ${st.flipped ? "back" : ""}" id="fc">
+      <div class="tag">${st.flipped ? "Meaning" : "Term"}</div>
+      <div class="${st.flipped ? "body-sm" : "big"}">${esc(st.flipped ? back : front)}</div>
+      <div class="tag" style="margin-top:14px">click to flip ↻</div>
+    </div>
+    <div class="row" style="justify-content:space-between"><button class="btn" id="p">← Prev</button><button class="btn primary" id="n">Next →</button></div>`;
+  $("#fc").onclick = () => { st.flipped = !st.flipped; render(); };
+  $("#n").onclick = () => { st.i = (st.i + 1) % CARDS.length; st.flipped = false; render(); };
+  $("#p").onclick = () => { st.i = (st.i - 1 + CARDS.length) % CARDS.length; st.flipped = false; render(); };
+}
+
+/* ---------------- router ---------------- */
+function render() {
+  const map = {
+    color: () => sorter("color", COLOR_ITEMS, ["🔴 Infrastructure", "🟢 Logic", "🔵 Output"],
+      'Sort each term by the color code: <b style="color:#f87171">RED = platforms you work in</b> · <b style="color:#34d399">GREEN = the math & brain</b> · <b style="color:#818cf8">BLUE = what stakeholders see</b>.'),
+    glossary: () => matcher("glossary", GLOSSARY_PAIRS, 'Match each <b style="color:#fde68a">term</b> with its <b>definition</b>.'),
+    star: () => sorter("star", STAR_ITEMS, ["⭐ Fact table (center)", "💠 Dimension tables (around)"],
+      'Sort each table: <b>fact = many rows of events with measures</b> (goes in the center) · <b>dimension = few rows of context</b> (radiates around it).', ["#fbbf24", "#818cf8"]),
+    dax: () => sorter("dax", DAX_ITEMS, ["Calculated Column (row-by-row)", "Measure (dynamic aggregate)"],
+      'DAX formulas come in two flavors — sort each example. <b>Column</b> = computed for every row · <b>Measure</b> = aggregated on the fly when the report renders.', ["#38bdf8", "#c084fc"]),
+    charts: () => sorter("charts", CHART_ITEMS, ["Compare", "Trend", "Proportion", "Relationship", "Distribution", "Deviation", "Geographic"],
+      'Match each business question to the chart category that answers it. (Compare → bar · Trend → line · Proportion → stacked bar/treemap · Relationship → scatter · Distribution → histogram · Deviation → diverging bar · Geographic → map)'),
+    kpi: () => sorter("kpi", KPI_ITEMS, ["Good KPI", "Vanity metric"],
+      'A good KPI is tied to a decision — if nothing would change based on the number, it’s a vanity metric.', ["#34d399", "#f87171"]),
+    patt: () => orderGame("patt", PATT, 'Rank the pre-attentive attributes from <b>most powerful</b> to <b>least precise for comparison</b>.'),
+    checklist: checklist,
+    pq: () => matcher("pq", PQ_PAIRS, 'Match each Power Query <b style="color:#fde68a">task</b> with <b>where to find it</b> (and how to fix a wrong step).'),
+    env: () => explorer("env", ENV, 'Click to explore the Power BI environment: platforms, views, panes, sharing.'),
+    quality: () => explorer("quality", QUALITY, 'View tab in Power Query → enable these three checkers to diagnose your dataset.'),
+    integrity: () => explorer("integrity", INTEGRITY, 'Click through Tufte’s 4 graphical integrity principles.'),
+    cards: flashcards
+  };
+  map[cur]();
+}
+renderTabs();
+render();
+</script>
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" nonce="To1Beh3EjUun/Fj/YpizeQ==" data-cf-beacon='{"version":"2024.11.0","token":"36b4216ae2dc4d5488c249161e71fe1e","spa":2}' crossorigin="anonymous"></script>
+</body>
+</html>
